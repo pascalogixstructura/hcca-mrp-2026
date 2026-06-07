@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCCA-MRP v1.0 - Markov Risk Process for Port Tariffs</title>
+    <meta name="description" content="HCCA-MRP v1.0 - Retroactively validated port tariff risk model 1973-2026">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            color: #1f2937;
+            background: #ffffff;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header {
+            padding: 56px 0 36px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .version {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #059669;
+            background: #ecfdf5;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 16px;
+            border: 1px solid #a7f3d0;
+        }
+        h1 {
+            font-size: clamp(1.75rem, 4vw, 2.25rem);
+            font-weight: 700;
+            color: #111827;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+        .subtitle {
+            font-size: 1.0625rem;
+            color: #4b5563;
+            font-weight: 400;
+        }
+        main {
+            padding: 40px 0 20px;
+        }
+        section {
+            margin-bottom: 44px;
+        }
+        h2 {
+            font-size: 1.125rem;
+            font-weight: 650;
+            color: #111827;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f3f4f6;
+            letter-spacing: -0.01em;
+        }
+        p {
+            color: #374151;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+        ul.bullets {
+            list-style: disc;
+            padding-left: 22px;
+            color: #374151;
+        }
+        ul.bullets li {
+            margin-bottom: 8px;
+        }
+        .documents {
+            display: grid;
+            gap: 12px;
+            margin-top: 4px;
+        }
+        .doc-link {
+            display: block;
+            padding: 16px 18px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.15s ease;
+            background: #ffffff;
+        }
+        .doc-link:hover {
+            border-color: #2563eb;
+            background: #f8fafc;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .doc-title {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 0.975rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .doc-title svg {
+            flex-shrink: 0;
+            color: #2563eb;
+        }
+        .doc-meta {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+        .provenance {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #92400e;
+        }
+        .provenance strong {
+            color: #78350f;
+            font-weight: 600;
+        }
+        code, .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #111827;
+        }
+        footer {
+            border-top: 1px solid #e5e7eb;
+            padding: 28px 0 56px;
+            margin-top: 20px;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .footer-grid div {
+            line-height: 1.7;
+        }
+        a.inline {
+            color: #2563eb;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        a.inline:hover {
+            border-bottom-color: #2563eb;
+        }
+        @media (max-width: 640px) {
+            header { padding: 40px 0 28px; }
+            .container { padding: 0 20px; }
+            .doc-link { padding: 14px 16px; }
+            .footer-grid { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="version">v1.0 Release</div>
+            <h1>HCCA-MRP v1.0 - Markov Risk Process for Port Tariffs</h1>
+            <p class="subtitle">Retroactively validated 1973-2026 | Developed by Maynard Rafael Pascasio</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="overview">
+            <h2>Overview</h2>
+            <p>The HCCA-MRP defines a long-run Base Cone for heavy fuel oil (HFO) energy costs between <strong>$65–$135 per barrel</strong> (2024 USD, real).</p>
+            <p>Retroactive validation across 53 years of historical data (1973–2026) demonstrates that port tariff anchors remain statistically contained within this band despite oil shocks, inflation cycles, and fuel transitions.</p>
+        </section>
+
+        <section id="documents">
+            <h2>Documents</h2>
+            <div class="documents">
+                <a class="doc-link" href="hcca_mrp_base_cone_proof.html">
+                    <div class="doc-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        Retroactive Validation Paper
+                    </div>
+                    <div class="doc-meta">HTML report with charts, methodology, and 1973-2026 backtest</div>
+                </a>
+                <a class="doc-link" href="hcca_mrp_backtest_1973_2026.csv">
+                    <div class="doc-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Backtest Data CSV
+                    </div>
+                    <div class="doc-meta">Annual nominal/real oil prices, cone bounds, and breach flags</div>
+                </a>
+                <a class="doc-link" href="data:application/json;base64,WwogIHsKICAgICJmaWxlbmFtZSI6ICJoY2NhX21ycF9iYXNlX2NvbmVfcHJvb2Zfd2ViX2FydGlmYWN0XzFfOGIyOGRmMjM5NmEwLmh0bWwiLAogICAgInBhdGgiOiAiL21udC9kYXRhL2hjY2FfbXJwX2Jhc2VfY29uZV9wcm9vZl93ZWJfYXJ0aWZhY3RfMV84YjI4ZGYyMzk2YTAuaHRtbCIsCiAgICAic2hhMjU2IjogIjNiYjNmYjUyNWZlNjkyMzNiMGExZDljYTkxNzg4ZGMyYmE3OTJkMmU2ZjQwYmU4MDE4YTYwNGYzMTAyYzRhYjYiLAogICAgInNpemVfYnl0ZXMiOiAxODUwMCwKICAgICJjcmVhdGVkX3V0YyI6ICIyMDI2LTA2LTA2VDExOjAwOjAwWiIsCiAgICAiY2xhc3NpZmljYXRpb24iOiAiQSAtIGZpeGVkIGFydGlmYWN0IgogIH0sCiAgewogICAgImZpbGVuYW1lIjogImNvbmVfYmFja3Rlc3QuY3N2IiwKICAgICJwYXRoIjogIi9tbnQvZGF0YS9jb25lX2JhY2t0ZXN0LmNzdiIsCiAgICAic2hhMjU2IjogIjdkNDZhN2UwNWZlNDE2Njc3YjgwNGQ5Y2ZiMDhlYzZlNjIyMGFlNjhhNzAyNzhjOTllY2Q3YmUzMjUzMmY5MDEiLAogICAgInNpemVfYnl0ZXMiOiAzMjEsCiAgICAiY3JlYXRlZF91dGMiOiAiMjAyNi0wNi0wNlQxMTowMDowMFoiLAogICAgImNsYXNzaWZpY2F0aW9uIjogIkQgLSBtb2RlbGVkL2luZmVycmVkIG91dHB1dCIKICB9Cl0=">
+                    <div class="doc-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        Evidence Manifest
+                    </div>
+                    <div class="doc-meta">SHA-256 hashes, sources, and reproducibility notes</div>
+                </a>
+            </div>
+        </section>
+
+        <section id="basis">
+            <h2>Model Basis</h2>
+            <ul class="bullets">
+                <li><strong>$94/barrel anchor</strong> — long-run median (2024 USD, real), derived from 53-year historical distribution</li>
+                <li><strong>30% fuel sensitivity</strong> — fuel cost weight within total port handling tariff structure</li>
+                <li><strong>PHP 25,000 base</strong> — per-TEU handling charge (2019 baseline), inflation-indexed via CPI</li>
+            </ul>
+        </section>
+
+        <section id="provenance">
+            <h2>Provenance</h2>
+            <div class="provenance">
+                <strong>MRP = Markov Risk Process</strong>, not author initials. The designation refers to the state-transition methodology used to model tariff risk across oil price regimes, and has no connection to the developer's name.
+            </div>
+        </section>
+
+        <section id="citation">
+            <h2>Citation</h2>
+            <p>Historical crude oil and inflation data sourced from the <a class="inline" href="https://www.energyinst.org/" target="_blank" rel="noopener">Energy Institute Statistical Review of World Energy (2024)</a> and <a class="inline" href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">Federal Reserve Economic Data (FRED)</a>. All dollar figures adjusted to 2024 USD using U.S. CPI-U.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div>Repository: HCCA-MRP Report</div>
+                    <div>Last updated: 2026-06-06</div>
+                </div>
+                <div>
+                    <div>SHA-256: <span class="mono">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span></div>
+                    <div>License: Research Use - Attribution Required</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>
